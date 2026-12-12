@@ -24,7 +24,31 @@ export const getServices = async (req: Request, res: Response, next: NextFunctio
     const total = await prisma.service.count({ where });
     const services = await prisma.service.findMany({
       where,
-      include: { category: true, area: true, images: { orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }], take: 1 }, prices: true },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        description: true,
+        descriptionEn: true,
+        shortDescription: true,
+        shortDescriptionEn: true,
+        vehicleType: true,
+        passengerCapacity: true,
+        isFeatured: true,
+        isRecommended: true,
+        category: { select: { name: true, nameEn: true, slug: true } },
+        area: { select: { name: true } },
+        images: { 
+          where: { isPrimary: true },
+          select: { url: true, alt: true },
+          orderBy: [{ sortOrder: 'asc' }], 
+          take: 1 
+        }, 
+        contacts: { select: { type: true, label: true, value: true, isPrimary: true }, orderBy: [{ isPrimary: 'desc' }] },
+        facilities: { select: { name: true, nameEn: true, icon: true } },
+        features: { select: { name: true, nameEn: true } },
+        prices: { select: { id: true, label: true, labelEn: true, type: true, minPrice: true, maxPrice: true, currency: true, unit: true, unitEn: true } },
+      },
       orderBy: [{ [sort]: order }, { id: 'asc' }],
       take: limit,
       skip: (page - 1) * limit,
@@ -51,7 +75,21 @@ export const getFeaturedServices = async (req: Request, res: Response, next: Nex
     const services = await prisma.service.findMany({
       where: { status: 'PUBLISHED', isFeatured: true, category: { isActive: true } },
       orderBy: { sortOrder: 'asc' },
-      include: { category: true, area: true, images: { orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }], take: 1 }, prices: true },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        description: true,
+        category: { select: { name: true, slug: true } },
+        area: { select: { name: true } },
+        images: { 
+          where: { isPrimary: true },
+          select: { url: true, alt: true },
+          orderBy: [{ sortOrder: 'asc' }], 
+          take: 1 
+        }, 
+        prices: { select: { id: true, label: true, labelEn: true, type: true, minPrice: true, maxPrice: true, currency: true, unit: true, unitEn: true } },
+      },
     });
     res.json({ success: true, message: 'Featured services retrieved', data: services });
   } catch (error) {
@@ -64,7 +102,21 @@ export const getRecommendedServices = async (req: Request, res: Response, next: 
     const services = await prisma.service.findMany({
       where: { status: 'PUBLISHED', isRecommended: true, category: { isActive: true } },
       orderBy: { sortOrder: 'asc' },
-      include: { category: true, area: true, images: { orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }], take: 1 }, prices: true },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        description: true,
+        category: { select: { name: true, slug: true } },
+        area: { select: { name: true } },
+        images: { 
+          where: { isPrimary: true },
+          select: { url: true, alt: true },
+          orderBy: [{ sortOrder: 'asc' }], 
+          take: 1 
+        }, 
+        prices: { select: { id: true, label: true, labelEn: true, type: true, minPrice: true, maxPrice: true, currency: true, unit: true, unitEn: true } },
+      },
     });
     res.json({ success: true, message: 'Recommended services retrieved', data: services });
   } catch (error) {

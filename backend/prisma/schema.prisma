@@ -39,6 +39,47 @@ model Area {
   @@index([slug])
 }
 
+model Guide {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  title           String?
+  titleEn         String?
+  bio             String?  @db.Text
+  bioEn           String?  @db.Text
+  languages       String?
+  specialties     String?
+  experienceYears Int?
+  phone           String?
+  whatsapp        String?
+  email           String?
+  isActive        Boolean  @default(true)
+  isFeatured      Boolean  @default(false)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  images GuideImage[]
+
+  @@index([slug])
+  @@index([isActive])
+}
+
+model GuideImage {
+  id          String   @id @default(cuid())
+  guideId     String
+  guide       Guide    @relation(fields: [guideId], references: [id], onDelete: Cascade)
+  bucket      String
+  storagePath String
+  url         String
+  alt         String?
+  isPrimary   Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([guideId])
+}
+
 model ServiceCategory {
   id          String    @id @default(cuid())
   name        String

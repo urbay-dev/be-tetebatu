@@ -29,6 +29,8 @@ type UploadedImage = {
 };
 
 async function cleanDatabase() {
+  await prisma.guideImage.deleteMany();
+  await prisma.guide.deleteMany();
   await prisma.articleImage.deleteMany();
   await prisma.article.deleteMany();
   await prisma.serviceImage.deleteMany();
@@ -85,6 +87,17 @@ function articleImageRecord(image: UploadedImage, sortOrder: number) {
     url: image.url,
     caption: image.alt,
     captionEn: image.altEn,
+    sortOrder,
+  };
+}
+
+function guideImageRecord(image: UploadedImage, sortOrder = 0) {
+  return {
+    bucket: image.bucket,
+    storagePath: image.storagePath,
+    url: image.url,
+    alt: image.alt,
+    isPrimary: true,
     sortOrder,
   };
 }
@@ -399,6 +412,74 @@ async function main() {
     },
   });
   console.log(`✅ Article "${article.title}" with bucket images seeded`);
+
+  const guides = [
+    {
+      name: 'Wayan Surya',
+      slug: 'wayan-surya',
+      title: 'Trekking & budaya Sasak',
+      titleEn: 'Trekking & Sasak culture',
+      bio: 'Pemandu lokal yang tumbuh di Tetebatu. Menemani wisatawan menjelajahi sawah, air terjun, dan desa tradisional Sasak dengan cerita sehari-hari warga.',
+      bioEn: 'A local guide who grew up in Tetebatu. He accompanies visitors through rice fields, waterfalls, and traditional Sasak villages with stories from everyday life.',
+      languages: 'Bahasa Indonesia, English',
+      specialties: 'Trekking, air terjun, desa Sasak',
+      experienceYears: 12,
+      phone: '08986648730',
+      whatsapp: '08986648730',
+      email: 'wayan@example.com',
+      isActive: true,
+      isFeatured: true,
+      sortOrder: 1,
+      image: images.village,
+    },
+    {
+      name: 'Siti Aminah',
+      slug: 'siti-aminah',
+      title: 'Kuliner & kehidupan desa',
+      titleEn: 'Food & village life',
+      bio: 'Mengenal rempah, kopi, dan masakan rumahan Tetebatu. Siti mengajak wisatawan melihat pasar desa dan belajar memasak bersama warga.',
+      bioEn: 'She knows the spices, coffee, and home cooking of Tetebatu. Siti invites visitors to see the village market and cook together with locals.',
+      languages: 'Bahasa Indonesia, English, Deutsch',
+      specialties: 'Kuliner, pasar desa, kopi',
+      experienceYears: 8,
+      phone: '081234567890',
+      whatsapp: '081234567890',
+      email: 'siti@example.com',
+      isActive: true,
+      isFeatured: true,
+      sortOrder: 2,
+      image: images.coffee,
+    },
+    {
+      name: 'Ahmad Fauzi',
+      slug: 'ahmad-fauzi',
+      title: 'Birdwatching & fotografi alam',
+      titleEn: 'Birdwatching & nature photography',
+      bio: 'Pemandu pengamat burung yang memahami jalur hutan dan spot foto terbaik di Tetebatu. Cocok untuk pengunjung yang ingin berjalan pelan dan mengamati alam.',
+      bioEn: 'A birdwatching guide who knows the forest trails and best photo spots in Tetebatu. Ideal for visitors who want to walk slowly and observe nature.',
+      languages: 'Bahasa Indonesia, English',
+      specialties: 'Birdwatching, fotografi, hutan',
+      experienceYears: 6,
+      phone: '082345678901',
+      whatsapp: '082345678901',
+      email: 'ahmad@example.com',
+      isActive: true,
+      isFeatured: false,
+      sortOrder: 3,
+      image: images.waterfall,
+    },
+  ];
+
+  for (const guide of guides) {
+    const { image, ...data } = guide;
+    await prisma.guide.create({
+      data: {
+        ...data,
+        images: { create: [guideImageRecord(image)] },
+      },
+    });
+  }
+  console.log(`✅ ${guides.length} guides with photos seeded`);
 
   const homepageSections = [
     {
