@@ -49,3 +49,21 @@
 .admin-service-buttons{display:flex;gap:7px}.admin-service-buttons button.danger{color:#a33b3b;border-color:#ecd5d5}.admin-service-buttons button.danger:hover{background:#fff0f0;border-color:#e1b3b3}
 .admin-service-empty{display:grid;justify-items:center;gap:10px;text-align:center;color:#738071}.admin-service-empty h2{margin:0;font-size:20px}.admin-service-empty p{margin:0;font-size:13px}
 @media(max-width:700px){.admin-service-grid{grid-template-columns:1fr}.admin-heading{align-items:flex-start;flex-direction:column}}
+.guide-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:32px 0 24px}
+.guide-search{flex:1;min-width:240px;max-width:480px}
+.guide-search input{display:block;width:100%;min-height:48px;border:1px solid #cfd8c9;border-radius:999px;padding:10px 20px;background:#fffdf9;color:#203c2b;font-size:15px}
+.guide-count{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7b877a}
+.guide-card .listing-photo{height:260px}
+.guide-card .listing-body{display:flex;flex-direction:column;gap:10px}
+.guide-card .listing-body p{margin:0}
+.guide-meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#5d6d5b;margin-top:2px}
+.guide-meta span{display:inline-flex;align-items:center;gap:6px}
+.guide-contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.guide-contact a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 12px;border:1px solid #cfd8c9;border-radius:999px;color:#244f36;background:#fffdf9;font-size:12px;font-weight:600;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.guide-contact a:hover{background:#edf1e8;border-color:#a9b9a6;transform:translateY(-1px)}
+.guide-contact-empty{font-size:13px;color:#7b877a}
+.guide-empty{display:grid;justify-items:center;gap:10px;text-align:center;color:#738071;margin-top:24px}
+.guide-empty h2{margin:0;font-size:22px}
+.guide-empty p{margin:0;font-size:14px;max-width:460px}
+@media(max-width:700px){.guide-toolbar{align-items:stretch;flex-direction:column}.guide-search{max-width:none}.guide-card .listing-photo{height:220px}}
+

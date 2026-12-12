@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { authService } from '../services/auth.service';
 import { PageLoader } from '../components/page-loader';
 import type { User } from '../services/auth.service';
+import { isLocale } from '../types/locale';
 
 interface AuthContextType {
   isAuthenticated: boolean;
@@ -17,6 +18,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadingLocale] = useState(() => {
+    try { const value = localStorage.getItem('tetebatu-locale'); return isLocale(value) ? value : 'id'; }
+    catch { return 'id'; }
+  });
 
   const checkAuth = async () => {
     if (!localStorage.getItem('auth-token')) { setIsLoading(false); return; }
@@ -60,7 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   return (
     <AuthContext.Provider value={{ isAuthenticated, user, login, logout, checkAuth }}>
-      {isLoading ? <PageLoader variant="section" label="Mengenali sesi Anda…" /> : children}
+      {isLoading ? <PageLoader variant="compact" locale={loadingLocale} /> : children}
     </AuthContext.Provider>
   );
 };

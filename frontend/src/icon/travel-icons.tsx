@@ -1,3 +1,5 @@
+import logo from '../assets/logo.png';
+
 export function TravelIcon({ kind, className = '' }: { kind: string; className?: string }) {
   const paths: Record<string, React.ReactNode> = {
     'tourist-attractions': (
@@ -86,26 +88,12 @@ export function TravelIcon({ kind, className = '' }: { kind: string; className?:
     </svg>
   );
 }
-export function TravelBrand() {
+export function TravelBrand({ className = '' }: { className?: string }) {
   return (
-    <>
-      <svg
-        viewBox="0 0 72 42"
-        width="64"
-        height="40"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="m2 31 22-24 15 14 10-11 21 23M16 34l18-8 19 10M16 18l8-11 7 7m12 2 6-6 7 8" />
-      </svg>
-      <span>
-        <strong>TETEBATU</strong>
-        <small>Explore Lombok</small>
-      </span>
-    </>
+    <img
+      src={logo}
+      alt="Tetebatu — Explore Lombok"
+      className={`travel-brand-logo w-auto object-contain ${className}`}
+    />
   );
 }

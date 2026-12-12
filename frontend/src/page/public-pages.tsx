@@ -16,14 +16,18 @@ import {
   Utensils,
   Wifi,
 } from 'lucide-react';
-import { LoadingDots } from '../components/page-loader';
+import { PageLoader, routeSkeleton } from '../components/page-loader';
 import { useApi, safeUrl, contactHref, priceText } from '../services/public';
 import type { Article } from '../services/public';
 import type { Service } from '../services/service.service';
 import type { Locale } from '../types/locale';
+import { isLocale } from '../types/locale';
 
-export function State({ loading, error, retry, en = false }: { loading: boolean; error: boolean; retry: () => void; en?: boolean }) {
-  if (loading) return <div className="state state--loading"><LoadingDots size="lg" locale={en ? 'en' : 'id'} label={en ? 'Finding the best stays…' : 'Mencari pilihan terbaik…'} /></div>;
+export function State({ loading, error, retry, en = false, locale }: { loading: boolean; error: boolean; retry: () => void; en?: boolean; locale?: Locale }) {
+  const { pathname } = useLocation();
+  const layout = routeSkeleton(pathname);
+  const language = locale ?? (isLocale(document.documentElement.lang) ? document.documentElement.lang : en ? 'en' : 'id');
+  if (loading) return <PageLoader variant={layout === 'experiences' || layout === 'service-detail' ? 'page' : 'section'} layout={layout} locale={language} />;
   if (error) return <div className="state state--error" role="alert">
     <p>{en ? 'Unable to load information. Please try again.' : 'Informasi belum dapat dimuat. Silakan coba lagi.'}</p>
     <button className="btn secondary" onClick={retry}>{en ? 'Try again' : 'Coba lagi'}</button>
@@ -83,11 +87,11 @@ function FacilityIcon({ name }: { name: string }) {
 }
 
 export function ServiceDetail({ locale }: { locale: Locale }) {
-  const { slug } = useParams(), en = locale === 'en';
+  const { slug } = useParams(), en = locale !== 'id';
   const r = useApi<Service>('/v1/services/' + encodeURIComponent(slug || ''));
   const related = useApi<Service[]>('/v1/services/recommended');
 
-  if (!r.data) return <State {...r} en={en} />;
+  if (!r.data) return <State locale={locale} {...r} en={en} />;
 
   const s = r.data;
   const translate = (item: Record<string, any>, key: string) => en ? item[key + 'En'] || item[key] : item[key];
@@ -263,11 +267,11 @@ export function ServiceDetail({ locale }: { locale: Locale }) {
 }
 
 export function Articles({ locale }: { locale: Locale }) {
-  const en = locale === 'en', [p, setP] = useSearchParams(), page = p.get('page') || '1', r = useApi<{ items: Article[]; totalPages: number }>('/v1/articles?view=page&page=' + page);
+  const en = locale !== 'id', [p, setP] = useSearchParams(), page = p.get('page') || '1', r = useApi<{ items: Article[]; totalPages: number }>('/v1/articles?view=page&page=' + page);
   return <section className="wrap section">
     <span className="eyebrow">Tetebatu journal</span>
     <h1>{en ? 'Stories & travel guides' : 'Cerita & panduan wisata'}</h1>
-    {!r.data ? <State {...r} en={en} /> : <>
+    {!r.data ? <State locale={locale} {...r} en={en} /> : <>
       <ArticleCards items={r.data.items} en={en} />
       {!r.data.items.length && <p className="empty">{en ? 'No articles published yet.' : 'Belum ada artikel yang diterbitkan.'}</p>}
       {r.data.totalPages > 1 && <div className="pagination">
@@ -280,10 +284,10 @@ export function Articles({ locale }: { locale: Locale }) {
 }
 
 export function ArticleDetail({ locale }: { locale: Locale }) {
-  const { slug } = useParams(), en = locale === 'en', r = useApi<Article>('/v1/articles/' + encodeURIComponent(slug || ''));
+  const { slug } = useParams(), en = locale !== 'id', r = useApi<Article>('/v1/articles/' + encodeURIComponent(slug || ''));
   return <article className="wrap section article-detail">
     <Link className="text-link" to="/articles">{en ? 'All articles' : 'Semua artikel'}</Link>
-    {!r.data ? <State {...r} en={en} /> : <>
+    {!r.data ? <State locale={locale} {...r} en={en} /> : <>
       <p className="eyebrow">{r.data.type}</p>
       <h1>{en ? r.data.titleEn || r.data.title : r.data.title}</h1>
       <p className="lead">{en ? r.data.excerptEn || r.data.excerpt : r.data.excerpt}</p>
@@ -294,7 +298,7 @@ export function ArticleDetail({ locale }: { locale: Locale }) {
 }
 
 export function About({ locale, platform = false }: { locale: Locale; platform?: boolean }) {
-  const en = locale === 'en';
+  const en = locale !== 'id';
   return <section className="wrap section article-detail">
     <span className="eyebrow">{platform ? 'Discover · Find · Connect' : 'Sikur · Lombok Timur · Nusa Tenggara Barat'}</span>
     <h1>{platform ? (en ? 'About this platform' : 'Tentang platform') : (en ? 'Get to know Tetebatu' : 'Mengenal Desa Tetebatu')}</h1>
@@ -319,7 +323,22 @@ export function About({ locale, platform = false }: { locale: Locale; platform?:
 }
 
 export function ScrollTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) { window.scrollTo(0, 0); return; }
+    let targetId: string;
+    try { targetId = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const scroll = () => {
+      const target = document.getElementById(targetId);
+      if (!target) return false;
+      target.scrollIntoView({ block: 'start' });
+      return true;
+    };
+    if (scroll()) return;
+    const observer = new MutationObserver(() => { if (scroll()) observer.disconnect(); });
+    observer.observe(document.getElementById('main') || document.body, { childList: true, subtree: true });
+    const timeout = window.setTimeout(() => observer.disconnect(), 15000);
+    return () => { observer.disconnect(); window.clearTimeout(timeout); };
+  }, [pathname, hash]);
   return null;
 }

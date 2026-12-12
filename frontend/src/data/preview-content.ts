@@ -192,9 +192,10 @@ export function exampleServices(
   slug: string,
   locale: Locale,
 ): ServicePreviewItem[] {
+  const lang: 'id' | 'en' = locale === 'id' ? 'id' : 'en';
   return (examples[slug] ?? []).map((item) => ({
-    name: item[locale][0],
-    description: item[locale][1],
+    name: item[lang][0],
+    description: item[lang][1],
     image:
       slug === 'tours-activities'
         ? '/images/generated/village-v2.png'
