@@ -1,6 +1,9 @@
+import { translations } from '../utils/translations.js';
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../middleware/error.js';
+
+const sectionTranslations = translations('title', 'subtitle', 'text');
 
 export const getHomepage = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -72,7 +75,7 @@ export const adminGetHomepage = async (req: Request, res: Response, next: NextFu
 export const adminUpdateHomepageSection = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { id } = req.params;
-    const updates = req.body;
+    const updates = { ...req.body, translations: sectionTranslations.parse(req.body.translations) };
 
     const section = await prisma.homepageSection.findUnique({ where: { id } });
     if (!section) throw new AppError(404, 'Section not found');
@@ -90,7 +93,7 @@ export const adminUpdateHomepageSection = async (req: Request, res: Response, ne
 
 export const adminCreateHomepageSection = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const data = req.body;
+    const data = { ...req.body, translations: sectionTranslations.parse(req.body.translations) };
     const section = await prisma.homepageSection.create({ data });
     res.status(201).json({ success: true, message: 'Section created', data: section });
   } catch (error) {

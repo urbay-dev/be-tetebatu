@@ -28,6 +28,7 @@ model User {
 }
 
 model Area {
+  translations Json @default("{}")
   id          String    @id @default(cuid())
   name        String
   slug        String    @unique
@@ -40,6 +41,7 @@ model Area {
 }
 
 model Guide {
+  translations Json @default("{}")
   id              String   @id @default(cuid())
   name            String
   slug            String   @unique
@@ -81,6 +83,7 @@ model GuideImage {
 }
 
 model ServiceCategory {
+  translations Json @default("{}")
   id          String    @id @default(cuid())
   name        String
   nameEn      String
@@ -106,6 +109,7 @@ enum ServiceStatus {
 }
 
 model Service {
+  translations Json @default("{}")
   id                String        @id @default(cuid())
   name              String
   slug              String        @unique
@@ -191,6 +195,7 @@ model ServiceContact {
 }
 
 model ServiceFacility {
+  translations Json @default("{}")
   id        String  @id @default(cuid())
   serviceId String
   service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
@@ -203,6 +208,7 @@ model ServiceFacility {
 }
 
 model ServiceFeature {
+  translations Json @default("{}")
   id          String  @id @default(cuid())
   serviceId   String
   service     Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
@@ -224,6 +230,7 @@ enum PriceType {
 }
 
 model ServicePrice {
+  translations Json @default("{}")
   id        String    @id @default(cuid())
   serviceId String
   service   Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade)
@@ -255,6 +262,7 @@ enum ArticleStatus {
 }
 
 model Article {
+  translations Json @default("{}")
   id              String        @id @default(cuid())
   title           String
   titleEn         String
@@ -296,6 +304,7 @@ model ArticleImage {
 }
 
 model HomepageSection {
+  translations Json @default("{}")
   id        String   @id @default(cuid())
   key       String   @unique
   title     String

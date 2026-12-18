@@ -1,3 +1,4 @@
+import { TranslationFields } from '../components/translation-fields';
 import React, { useState, useEffect } from 'react';
 import { Plus, Pencil, Trash2, Search } from 'lucide-react';
 import { categoryService } from '../services/category.service';
@@ -45,6 +46,8 @@ export const CategoryAdminPage = () => {
     setEditingCategory(category);
     setFormData({
       name: category.name,
+      translations: category.translations,
+      descriptionEn: category.descriptionEn || '',
       nameEn: category.nameEn || '',
       slug: category.slug,
       description: category.description || '',
@@ -183,7 +186,6 @@ export const CategoryAdminPage = () => {
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
-              <label className="block text-sm">Nama kategori dalam bahasa Inggris (opsional)<input className="block w-full border rounded-lg p-3 mt-2" value={formData.nameEn || ''} onChange={e => setFormData({...formData, nameEn:e.target.value})}/></label>
               <div>
                 <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Nama Kategori</label>
                 <input 
@@ -214,6 +216,8 @@ export const CategoryAdminPage = () => {
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 />
               </div>
+              <TranslationFields value={formData} onChange={setFormData} english={['name','description']}
+                fields={[['name','Nama kategori'],['description','Deskripsi',3]]}/>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Urutan (Sort Order)</label>

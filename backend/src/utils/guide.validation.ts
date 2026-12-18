@@ -1,6 +1,8 @@
+import { translations } from './translations.js';
 import { z } from 'zod';
 
 export const guideSchema = z.object({
+  translations: translations('title', 'bio', 'specialties', 'languages'),
   name: z.string().min(1, 'Name is required'),
   slug: z.string().optional(),
   title: z.string().optional(),

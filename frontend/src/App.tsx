@@ -23,7 +23,8 @@ function ExperienceRoute({ locale }: { locale: Locale }) {
 
 import { Footer } from './components/footer';
 import { Navbar } from './components/navbar';
-import { ServiceDetail, Articles, ArticleDetail, About, ScrollTop } from './page/public-pages';
+import { ServiceDetail, About, ScrollTop } from './page/public-pages';
+import { Articles, ArticleDetail } from './page/articles-page';
 import { AboutTetebatuPage } from './page/about-page';
 import { Guides, GuideDetail } from './page/guide-page';
 import { getNavigationLinks } from './data/navigation';

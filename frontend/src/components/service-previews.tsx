@@ -86,7 +86,7 @@ export function ServicePreviews({
               onClick={() => setSelected(section.slug)}
             >
               <TravelIcon kind={iconSlug} />
-              <strong>{t?.name[locale] ?? section.name}</strong>
+              <strong>{section.name || t?.name[locale]}</strong>
               <small>{t?.sub[locale] ?? ''}</small>
             </button>
           );
@@ -123,7 +123,7 @@ export function ServicePreviews({
                   })}
           </h2>
           <p>
-            {tr(locale,
+            {active?.description || tr(locale,
               'Perjalanan kecil, cerita yang tinggal lebih lama.',
               'Little journeys. Memories that stay with you.',
               {

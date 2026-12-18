@@ -1,0 +1,338 @@
+{
+  "Root": "C:\\Code",
+  "NodeModules": [
+    "C:\\Code\\Zaril\\SAKTI.ID\\node_modules",
+    "C:\\Code\\Zaril\\SAKTI.ID\\frontend\\node_modules",
+    "C:\\Code\\wega\\node_modules",
+    "C:\\Code\\web3-gateway\\frontend\\node_modules",
+    "C:\\Code\\web3-gateway\\.opencode\\node_modules",
+    "C:\\Code\\valika\\undangan\\node_modules",
+    "C:\\Code\\valika\\planner\\frontend\\node_modules",
+    "C:\\Code\\valika\\planner\\backend\\node_modules",
+    "C:\\Code\\valika\\landing-page\\node_modules",
+    "C:\\Code\\urbays\\tools-urbays\\.opencode\\node_modules",
+    "C:\\Code\\Ticket\\ticket-booking\\frontend\\node_modules",
+    "C:\\Code\\Ticket\\ticket-booking\\backend\\node_modules",
+    "C:\\Code\\Scrapping\\data-siska-ubg\\node_modules",
+    "C:\\Code\\Scrapping\\backend\\node_modules",
+    "C:\\Code\\Python\\url-qr\\.opencode\\node_modules",
+    "C:\\Code\\Python\\Fundamental-Swift\\.opencode\\node_modules",
+    "C:\\Code\\Python\\Fundamental-Python\\.opencode\\node_modules",
+    "C:\\Code\\POS-PERCETAKAN\\frontend\\node_modules",
+    "C:\\Code\\POS-PERCETAKAN\\backend\\node_modules",
+    "C:\\Code\\Pos\\POS-FE\\node_modules",
+    "C:\\Code\\portofolio\\portofolio\\urbays\\node_modules",
+    "C:\\Code\\planner-lovastel\\node_modules",
+    "C:\\Code\\pdf-editor\\node_modules",
+    "C:\\Code\\pdf-editor\\.opencode\\node_modules",
+    "C:\\Code\\payment-gateway\\server\\node_modules",
+    "C:\\Code\\payment-gateway\\client\\node_modules",
+    "C:\\Code\\next js\\kak-iren\\node_modules",
+    "C:\\Code\\next js\\kak-iren\\apps\\web\\node_modules",
+    "C:\\Code\\next js\\kak-iren\\apps\\api\\node_modules",
+    "C:\\Code\\next js\\kak-iren\\.opencode\\node_modules",
+    "C:\\Code\\next js\\dprd-sumbawa-nextjs\\node_modules",
+    "C:\\Code\\next js\\dprd-sumbawa-nextjs\\laravel-dprd\\node_modules",
+    "C:\\Code\\next js\\dprd-sumbawa\\node_modules",
+    "C:\\Code\\next js\\dprd-sumbawa\\backend\\node_modules",
+    "C:\\Code\\Lomvite\\node_modules",
+    "C:\\Code\\Lomvite\\apps\\web\\node_modules",
+    "C:\\Code\\Lomvite\\.opencode\\node_modules",
+    "C:\\Code\\game\\snake-game\\node_modules",
+    "C:\\Code\\game\\.opencode\\node_modules",
+    "C:\\Code\\dprd-sumbawa\\node_modules",
+    "C:\\Code\\dprd-sumbawa\\dprd-sumbawa-nextjs\\node_modules",
+    "C:\\Code\\dprd-sumbawa\\backend\\node_modules",
+    "C:\\Code\\cv-maker\\node_modules",
+    "C:\\Code\\chatbot\\node_modules",
+    "C:\\Code\\bu khasnur\\rencana-kegiatan\\node_modules",
+    "C:\\Code\\Belajar-Fundamental\\code-valley-academy\\node_modules",
+    "C:\\Code\\Belajar-Fundamental\\.opencode\\node_modules",
+    "C:\\Code\\Bali-Motor\\.opencode\\node_modules",
+    "C:\\Code\\astrid\\.opencode\\node_modules"
+  ],
+  "FlutterProjects": [
+    "C:\\Code\\Flutter\\filmku",
+    "C:\\Code\\Flutter\\filmku\\ubay_musik"
+  ],
+  "SkippedLinks": [
+    "C:\\Code\\Flutter\\filmku\\windows\\flutter\\ephemeral\\.plugin_symlinks\\file_picker",
+    "C:\\Code\\Flutter\\filmku\\windows\\flutter\\ephemeral\\.plugin_symlinks\\file_selector_windows",
+    "C:\\Code\\Flutter\\filmku\\windows\\flutter\\ephemeral\\.plugin_symlinks\\image_picker_windows",
+    "C:\\Code\\Flutter\\filmku\\windows\\flutter\\ephemeral\\.plugin_symlinks\\jni",
+    "C:\\Code\\Flutter\\filmku\\windows\\flutter\\ephemeral\\.plugin_symlinks\\package_info_plus",
+    "C:\\Code\\Flutter\\filmku\\windows\\flutter\\ephemeral\\.plugin_symlinks\\path_provider_windows",
+    "C:\\Code\\Flutter\\filmku\\windows\\flutter\\ephemeral\\.plugin_symlinks\\wakelock_plus",
+    "C:\\Code\\Flutter\\filmku\\linux\\flutter\\ephemeral\\.plugin_symlinks\\file_picker",
+    "C:\\Code\\Flutter\\filmku\\linux\\flutter\\ephemeral\\.plugin_symlinks\\file_selector_linux",
+    "C:\\Code\\Flutter\\filmku\\linux\\flutter\\ephemeral\\.plugin_symlinks\\image_picker_linux",
+    "C:\\Code\\Flutter\\filmku\\linux\\flutter\\ephemeral\\.plugin_symlinks\\jni",
+    "C:\\Code\\Flutter\\filmku\\linux\\flutter\\ephemeral\\.plugin_symlinks\\package_info_plus",
+    "C:\\Code\\Flutter\\filmku\\linux\\flutter\\ephemeral\\.plugin_symlinks\\path_provider_linux",
+    "C:\\Code\\Flutter\\filmku\\linux\\flutter\\ephemeral\\.plugin_symlinks\\wakelock_plus"
+  ],
+  "ScanErrors": [],
+  "Results": [
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Zaril\\SAKTI.ID\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Zaril\\SAKTI.ID\\frontend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\wega\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\web3-gateway\\frontend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\web3-gateway\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\valika\\undangan\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\valika\\planner\\frontend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\valika\\planner\\backend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\valika\\landing-page\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\urbays\\tools-urbays\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Ticket\\ticket-booking\\frontend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Ticket\\ticket-booking\\backend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Scrapping\\data-siska-ubg\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Scrapping\\backend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Python\\url-qr\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Python\\Fundamental-Swift\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Python\\Fundamental-Python\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\POS-PERCETAKAN\\frontend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\POS-PERCETAKAN\\backend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Pos\\POS-FE\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\portofolio\\portofolio\\urbays\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\planner-lovastel\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\pdf-editor\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\pdf-editor\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\payment-gateway\\server\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\payment-gateway\\client\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\next js\\kak-iren\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\next js\\kak-iren\\apps\\web\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\next js\\kak-iren\\apps\\api\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\next js\\kak-iren\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\next js\\dprd-sumbawa-nextjs\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\next js\\dprd-sumbawa-nextjs\\laravel-dprd\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\next js\\dprd-sumbawa\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\next js\\dprd-sumbawa\\backend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Lomvite\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Lomvite\\apps\\web\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Lomvite\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\game\\snake-game\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\game\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\dprd-sumbawa\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\dprd-sumbawa\\dprd-sumbawa-nextjs\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\dprd-sumbawa\\backend\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\cv-maker\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\chatbot\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\bu khasnur\\rencana-kegiatan\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Belajar-Fundamental\\code-valley-academy\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Belajar-Fundamental\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Bali-Motor\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\astrid\\.opencode\\node_modules",
+      "Type": "Node"
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Flutter\\filmku",
+      "Type": "Flutter",
+      "Output": "\r\n┌─────────────────────────────────────────────────────────┐\r\n│ A new version of Flutter is available!                  │\r\n│                                                         │\r\n│ To update to the latest version, run \"flutter upgrade\". │\r\n└─────────────────────────────────────────────────────────┘\r\nDeleting build...                                                  13.6s\r\nDeleting .dart_tool...                                              29ms\r\nDeleting ephemeral...                                                3ms\r\nDeleting Generated.xcconfig...                                       0ms\r\nDeleting flutter_export_environment.sh...                            0ms\r\nDeleting ephemeral...                                                2ms\r\nDeleting ephemeral...                                                2ms\r\nDeleting ephemeral...                                                2ms\r\nDeleting .flutter-plugins-dependencies...                            0ms\r\n",
+      "ExitCode": 0
+    },
+    {
+      "Status": "Cleaned",
+      "Path": "C:\\Code\\Flutter\\filmku\\ubay_musik",
+      "Type": "Flutter",
+      "Output": "Deleting build...                                                1,403ms\r\nDeleting .dart_tool...                                               8ms\r\n",
+      "ExitCode": 0
+    }
+  ],
+  "FreeBytesBefore": 60863610880,
+  "FreeBytesAfter": 73856270336
+}

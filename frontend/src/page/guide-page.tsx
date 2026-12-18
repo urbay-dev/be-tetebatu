@@ -1,3 +1,4 @@
+import { localize } from '../types/translations';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
@@ -13,7 +14,7 @@ import { tr } from '../data/i18n';
 
 export function Guides({ locale }: { locale: Locale }) {
   const en = locale !== 'id';
-  const r = useApi<Guide[]>('/v1/guides');
+  const r = useApi<Guide[]>('/v1/guides', locale);
   const [query, setQuery] = useState('');
 
   const t = (id: string, english: string, map: Partial<Record<Locale, string>> = {}) => tr(locale, id, english, map);
@@ -88,7 +89,7 @@ export function GuideDetail({ locale }: { locale: Locale }) {
     queryFn: async ({ signal }) => (await api.get<{ data: Guide }>('/v1/guides/' + encodeURIComponent(slug), { signal })).data.data,
     retry: false,
   });
-  const guide = result.data;
+  const guide = localize(result.data, locale);
   const missing = result.error && 'response' in result.error && (result.error.response as { status?: number })?.status === 404;
   if (!guide) return <section className="wrap section guide-detail"><Link className="guide-back" to="/guides"><ArrowLeft size={16} />{t('Semua pemandu', 'All guides')}</Link>
     {missing ? <div className="guide-unavailable"><Users size={36} /><h1>{t('Pemandu tidak ditemukan', 'Guide not found')}</h1><p>{t('Profil ini sudah tidak tersedia. Temukan pemandu lain di direktori.', 'This profile is no longer available. Browse the directory to find another guide.')}</p></div> : <State locale={locale} loading={result.isPending} error={result.isError} retry={() => void result.refetch()} en={en} />}

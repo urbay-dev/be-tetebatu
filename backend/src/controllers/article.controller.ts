@@ -1,3 +1,4 @@
+import { translationSearch } from '../utils/translations.js';
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../middleware/error.js';
@@ -12,6 +13,10 @@ export const getArticles = async (req: Request, res: Response, next: NextFunctio
     const where: any = { status: 'PUBLISHED' };
     if (search) {
       where.OR = [
+        ...translationSearch(search, ["title","excerpt","content"]),
+        { titleEn: { contains: search, mode: 'insensitive' } },
+        { excerptEn: { contains: search, mode: 'insensitive' } },
+        { contentEn: { contains: search, mode: 'insensitive' } },
         { title: { contains: search, mode: 'insensitive' } },
         { content: { contains: search, mode: 'insensitive' } },
       ];

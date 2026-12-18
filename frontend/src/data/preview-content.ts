@@ -9,6 +9,7 @@ export type ServicePreviewItem = {
   illustrative?: boolean;
 };
 export type ServicePreviewSection = {
+  description?: string;
   slug: string;
   name: string;
   items: ServicePreviewItem[];

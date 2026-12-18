@@ -1,6 +1,7 @@
+import type { Translatable } from '../types/translations';
 import api from './api';
 
-export interface Service {
+export interface Service extends Translatable {
   id: string;
   name: string;
   slug: string;
@@ -44,20 +45,20 @@ export interface ServiceContact {
   isPrimary: boolean;
 }
 
-export interface ServiceFacility {
+export interface ServiceFacility extends Translatable {
   name: string;
   nameEn: string;
   icon?: string;
 }
 
-export interface ServiceFeature {
+export interface ServiceFeature extends Translatable {
   name: string;
   nameEn: string;
   description?: string;
   descriptionEn?: string;
 }
 
-export interface ServicePrice {
+export interface ServicePrice extends Translatable {
   label: string;
   labelEn: string;
   type: 'FIXED' | 'RANGE' | 'STARTING_FROM' | 'FREE' | 'CONTACT_FOR_PRICE';
@@ -68,7 +69,7 @@ export interface ServicePrice {
   unitEn?: string;
 }
 
-export interface CreateServiceInput {
+export interface CreateServiceInput extends Translatable {
   name: string;
   slug?: string;
   description?: string;

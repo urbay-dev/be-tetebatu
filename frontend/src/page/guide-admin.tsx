@@ -1,3 +1,4 @@
+import { TranslationFields } from '../components/translation-fields';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, ExternalLink, Image as ImageIcon, Pencil, Trash2, Users } from 'lucide-react';
@@ -14,6 +15,7 @@ const message = (error: any) => error.response?.data?.message || 'Penyimpanan ga
 function toDraft(guide: Guide): GuideDraft {
   return {
     id: guide.id,
+    translations: guide.translations,
     name: guide.name,
     slug: guide.slug,
     title: guide.title || '',
@@ -94,6 +96,7 @@ export function GuideAdminPage() {
     try {
       const payload: CreateGuideInput = {
         name: form.name.trim(),
+        translations: form.translations,
         slug: form.slug?.trim() || undefined,
         title: form.title?.trim() || '',
         titleEn: form.titleEn?.trim() || '',
@@ -184,7 +187,7 @@ export function GuideAdminPage() {
         </div>
         <div className="fields">
           <label>Keahlian utama<input value={form.title || ''} onChange={event => set('title', event.target.value)} placeholder="Contoh: Trekking & budaya Sasak" /></label>
-          <label>Keahlian utama (Inggris)<input value={form.titleEn || ''} onChange={event => set('titleEn', event.target.value)} placeholder="Example: Trekking & Sasak culture" /></label>
+
         </div>
         <div className="fields">
           <label>Bahasa yang dikuasai<input value={form.languages || ''} onChange={event => set('languages', event.target.value)} placeholder="Indonesia, English, Deutsch" /></label>
@@ -195,10 +198,8 @@ export function GuideAdminPage() {
           <label>Urutan tampilan<input type="number" value={form.sortOrder ?? 0} onChange={event => set('sortOrder', Number(event.target.value))} /></label>
         </div>
         <label>Biografi<textarea rows={5} value={form.bio || ''} onChange={event => set('bio', event.target.value)} placeholder="Ceritakan pengalaman dan keahlian pemandu." /></label>
-        <details>
-          <summary>Terjemahan bahasa Inggris (opsional)</summary>
-          <label>Biography<textarea rows={4} value={form.bioEn || ''} onChange={event => set('bioEn', event.target.value)} /></label>
-        </details>
+        <TranslationFields value={form} onChange={setForm} english={['title','bio']}
+          fields={[[ 'title','Keahlian utama'],['languages','Bahasa yang dikuasai'],['specialties','Spesialisasi / area'],['bio','Biografi',5]]}/>
 
         <h2>Kontak</h2>
         <div className="fields">

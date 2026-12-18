@@ -1,0 +1,50 @@
+@media (width < 601px) {
+  .travel-home .travel-hero {
+    min-height: clamp(480px, calc(100svh - 176px), 740px);
+    align-items: flex-end;
+    background-color: #193829;
+  }
+
+  .travel-hero .travel-hero-photo {
+    object-position: 67% center;
+  }
+
+  .travel-hero .travel-hero-shade {
+    background: linear-gradient(
+      to bottom,
+      transparent 26%,
+      rgb(8 31 19 / 18%) 42%,
+      rgb(7 30 19 / 72%) 68%,
+      rgb(6 27 17 / 94%) 100%
+    );
+  }
+
+  .travel-hero .travel-hero-content {
+    padding-block: 28svh 84px;
+    width: calc(100% - 12vw);
+  }
+
+  .travel-hero .travel-hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 14px;
+    color: #f3f8da;
+    font-weight: 600;
+    letter-spacing: .15em;
+  }
+
+  .travel-home .travel-hero h1 {
+    font-size: clamp(36px, 12vw, 62px);
+    line-height: 1.03;
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
+  }
+
+  .travel-hero .travel-hero-lead {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+}

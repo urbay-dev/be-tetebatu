@@ -1,0 +1,72 @@
+@media (width < 851px) {
+  .public-nav-tools { gap: 12px; }
+  .public-navbar .travel-brand { min-height: 44px; }
+  .public-navbar .site-language summary {
+    min-height: 44px;
+    border: 0;
+    gap: 6px;
+    padding-inline: 8px;
+    background: transparent;
+  }
+  .site-language > div {
+    right: -12px;
+    width: min(236px, calc(100vw - 80px));
+    max-height: calc(100dvh - 82px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .site-language button { min-height: 44px; font-size: 14px; }
+
+  .public-mobile-nav summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    list-style: none;
+    cursor: pointer;
+    background: #244f36;
+    color: white;
+    border-radius: 50%;
+    transition: background .2s, transform .2s;
+  }
+  .public-mobile-nav summary:active { transform: scale(.95); }
+  .public-mobile-nav summary::-webkit-details-marker { display: none; }
+  .public-mobile-nav[open] summary { background: #e6eedf; color: #244f36; }
+  .public-mobile-nav[open] summary svg:first-child,
+  .public-mobile-nav:not([open]) summary svg:last-child { display: none; }
+
+  .public-mobile-nav nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 69px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 16px max(18px, env(safe-area-inset-bottom));
+    background: #fffdf9;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 20px 36px #142d232b;
+  }
+  .public-mobile-nav a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    min-height: 54px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.4;
+    transition: background .18s;
+  }
+  .public-mobile-nav a:is(:hover, :focus-visible) { background: #f1f4ec; }
+  .public-mobile-nav a[aria-current] { background: #e6eedf; font-weight: 600; }
+  .public-mobile-nav a svg:last-child { opacity: .6; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .public-mobile-nav[open] nav { animation: nav-reveal .2s ease-out; }
+  }
+}
+
+@keyframes nav-reveal {
+  from { opacity: 0; transform: translateY(-8px); }
+}

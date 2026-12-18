@@ -1,8 +1,10 @@
+import { translations } from './translations.js';
 import { z } from 'zod';
 
 export const categorySchema = z.object({
+  translations: translations('name', 'description'),
   name: z.string().min(1, 'Name is required'),
-  nameEn: z.string().min(1, 'Name in English is required'),
+  nameEn: z.string().trim().default(''),
   slug: z.string().optional(), // Generated if not provided
   description: z.string().optional(),
   descriptionEn: z.string().optional(),
@@ -15,6 +17,7 @@ export const categorySchema = z.object({
 export const categoryUpdateSchema = categorySchema.partial();
 
 export const areaSchema = z.object({
+  translations: translations('name', 'description'),
   name: z.string().min(1, 'Name is required'),
   slug: z.string().optional(), // Generated if not provided
   description: z.string().optional(),

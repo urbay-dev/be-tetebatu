@@ -8,12 +8,22 @@ import { Bone } from '../components/content-skeletons';
 import { ServicePreviews } from '../components/service-previews';
 import { TravelIcon } from '../icon/travel-icons';
 import { tr } from '../data/i18n';
+import { MapPin } from 'lucide-react';
+import './home-hero.css';
 export function HomePage({ locale }: { locale: Locale }) {
   const id = locale === 'id';
-  const response=useApi<HomeData>('/v1/homepage');
+  const response=useApi<HomeData>('/v1/homepage', locale);
   const query=''; const category='';
-  const categories = (response.data?.categories||[]).map(c => ({slug:c.slug,name:!id?c.nameEn||c.name:c.name,services:c.services||[]}));
-  const sections = categories.filter(c => !category || c.slug === category).map(c => ({...c,items:c.services.map(s=>({name:s.name,description:(!id?s.shortDescriptionEn||s.descriptionEn:s.shortDescription||s.description)||'',image:s.images?.[0]?.url,href:'/services/'+s.slug,sample:false}))}));
+  const categories = (response.data?.categories||[]).map(c => ({slug:c.slug,description:c.description,name:!id?c.nameEn||c.name:c.name,services:c.services||[]}));
+  const sections = categories.filter(c => !category || c.slug === category).map(c => ({...c,items:c.services.map(s=>({name:s.name,description:(!id?s.shortDescriptionEn||s.descriptionEn||s.shortDescription||s.description:s.shortDescription||s.description)||'',image:s.images?.[0]?.url,href:'/services/'+s.slug,sample:false}))}));
+  const lists: Record<string, HomeData['featuredServices'] | undefined> = {
+    'featured-services': response.data?.featuredServices,
+    'recommended-services': response.data?.recommendedServices,
+    attractions: response.data?.attractions,
+    activities: response.data?.activities,
+  };
+  const intro = response.data?.sections.find(s => s.key === 'introduction');
+  const latest = response.data?.sections.find(s => s.key === 'latest-articles');
   const hero=response.data?.sections.find(s=>s.key==='hero');
   const content={title:hero?(!id?hero.titleEn||hero.title:hero.title):undefined,body:hero?(!id?hero.subtitleEn||hero.subtitle:hero.subtitle):undefined};
   const heroTitle = id
@@ -73,6 +83,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="travel-hero-shade absolute inset-0 -z-2 bg-[linear-gradient(90deg,#0b251c73,transparent_78%),linear-gradient(0deg,#12291c20,transparent_60%)] max-[600px]:bg-[linear-gradient(90deg,#102a1cc4,#102a1c22),linear-gradient(0deg,#122b1b55,transparent)]" />
           <div className="travel-wrap mx-auto w-[calc(100%-40px)] max-w-7xl min-[601px]:w-[calc(100%-72px)] min-[1101px]:w-[calc(100%-128px)] travel-hero-content pt-8 pb-24 min-[601px]:pb-16.25 [&_h1]:max-w-205 [&_h1]:text-[clamp(45px,11.5vw,65px)] [&_h1]:leading-[1.02] [&_h1]:text-balance min-[601px]:[&_h1]:text-[72px] min-[1101px]:[&_h1]:text-[clamp(56px,6.3vw,90px)] min-[601px]:[&_h1]:leading-[.98]">
             <p className="travel-hero-kicker mb-4.5 text-[10px] tracking-[.18em] text-[#d8e7cf]">
+              <MapPin size={15} aria-hidden="true" className="min-[601px]:hidden" />
               {tr(locale, 'LOMBOK TIMUR, INDONESIA', 'EAST LOMBOK, INDONESIA', { de: 'OST-LOMBOK, INDONESIEN', fr: 'LOMBOK EST, INDONÉSIE', nl: 'OOST-LOMBOK, INDONESIË', es: 'LOMBOK ORIENTAL, INDONESIA' })}
             </p>
             <h1>
@@ -84,6 +95,26 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
         {response.loading ? <PageLoader variant="section" layout="home" locale={locale} /> : response.error ? <State {...response} locale={locale} /> : <ServicePreviews key={category} sections={sections} locale={locale} query={query} />}
+        {response.data?.sections.map(section => {
+          const services = lists[section.key];
+          if (!Array.isArray(services) || !services.length) return null;
+          return <section key={section.key} className="travel-wrap mx-auto my-10 max-w-7xl px-5">
+            <h2 className="text-3xl font-semibold">{id ? section.title : section.titleEn || section.title}</h2>
+            <p className="mt-2 mb-5">{id ? section.subtitle : section.subtitleEn || section.subtitle}</p>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {services.slice(0, 4).map(service => <Link key={service.id} href={'/services/' + service.slug}>
+                {service.images?.[0]?.url && <img className="mb-3 aspect-[4/3] w-full rounded-xl object-cover" loading="lazy" src={service.images[0].url} alt="" />}
+                <h3 className="font-semibold">{service.name}</h3>
+                <p className="line-clamp-2 text-sm">{service.shortDescription || service.description}</p>
+              </Link>)}
+            </div>
+          </section>;
+        })}
+        {intro && <section className="travel-wrap mx-auto my-10 max-w-3xl px-5">
+          <h2 className="text-3xl font-semibold">{id ? intro.title : intro.titleEn || intro.title}</h2>
+          <p className="my-3">{id ? intro.subtitle : intro.subtitleEn || intro.subtitle}</p>
+          <p className="whitespace-pre-line">{id ? intro.content?.text : intro.content?.textEn || intro.content?.text}</p>
+        </section>}
         <section id="about" className="travel-wrap mx-auto w-[calc(100%-40px)] max-w-7xl min-[601px]:w-[calc(100%-72px)] min-[1101px]:w-[calc(100%-128px)] travel-village relative isolate mt-8.5 flex min-h-87.5 items-center overflow-hidden rounded-2xl text-white min-[601px]:mt-12 min-[601px]:min-h-77.5 min-[601px]:rounded-[20px] [&>img]:-z-3 [&>img]:object-cover [&>img]:object-[65%_center] min-[601px]:[&>img]:object-[center_48%]">
           <Image
             src="/images/generated/village-v2.png"
@@ -234,13 +265,13 @@ export function HomePage({ locale }: { locale: Locale }) {
                 />
                 <span>
                   <TravelIcon kind={p.slug} />
-                  {p.name}
+                  {categories.find(c => c.slug === p.slug)?.name || p.name}
                 </span>
               </Link>
             ))}
           </div>
         </section>
-        {!!response.data?.latestArticles.length&&<section className="travel-wrap mx-auto w-[calc(100%-40px)] max-w-[1280px] min-[601px]:w-[calc(100%-72px)] min-[1101px]:w-[calc(100%-128px)] my-10"><div className="flex items-center justify-between mb-5"><h2 className="text-[32px]">{tr(locale,'Artikel & panduan wisata','Stories & travel guides',{de:'Geschichten & Reiseführer',fr:'Récits et guides de voyage',nl:'Verhalen & reisgidsen',es:'Historias y guías de viaje'})}</h2><Link href="/articles" className="text-xs underline">{tr(locale,'Semua artikel','All articles',{de:'Alle Artikel',fr:'Tous les articles',nl:'Alle artikelen',es:'Todos los artículos'})}</Link></div><div className="grid gap-4 sm:grid-cols-3">{response.data.latestArticles.map(a=><Link key={a.id} href={'/articles/'+a.slug} className="overflow-hidden rounded-[14px] bg-[#f1efe8] transition-transform hover:-translate-y-0.5">{a.coverImage&&<img src={a.coverImage} alt="" className="w-full h-40 object-cover" loading="lazy"/>}<div className="p-4"><h3 className="text-sm font-semibold">{id?a.title:a.titleEn||a.title}</h3><p className="mt-2 text-xs text-[#697064]">{id?a.excerpt:a.excerptEn||a.excerpt}</p></div></Link>)}</div></section>}
+        {!response.data?.hiddenSections?.includes('latest-articles') && !!response.data?.latestArticles.length&&<section className="travel-wrap mx-auto w-[calc(100%-40px)] max-w-[1280px] min-[601px]:w-[calc(100%-72px)] min-[1101px]:w-[calc(100%-128px)] my-10"><div className="flex items-center justify-between mb-5"><h2 className="text-[32px]">{(id ? latest?.title : latest?.titleEn || latest?.title) || tr(locale,'Artikel & panduan wisata','Stories & travel guides',{de:'Geschichten & Reiseführer',fr:'Récits et guides de voyage',nl:'Verhalen & reisgidsen',es:'Historias y guías de viaje'})}</h2><Link href="/articles" className="text-xs underline">{tr(locale,'Semua artikel','All articles',{de:'Alle Artikel',fr:'Tous les articles',nl:'Alle artikelen',es:'Todos los artículos'})}</Link></div>{latest && <p className="mb-5">{id ? latest.subtitle : latest.subtitleEn || latest.subtitle}</p>}<div className="grid gap-4 sm:grid-cols-3">{response.data.latestArticles.map(a=><Link key={a.id} href={'/articles/'+a.slug} className="overflow-hidden rounded-[14px] bg-[#f1efe8] transition-transform hover:-translate-y-0.5">{a.coverImage&&<img src={a.coverImage} alt="" className="w-full h-40 object-cover" loading="lazy"/>}<div className="p-4"><h3 className="text-sm font-semibold">{id?a.title:a.titleEn||a.title}</h3><p className="mt-2 text-xs text-[#697064]">{id?a.excerpt:a.excerptEn||a.excerpt}</p></div></Link>)}</div></section>}
         <section id="plan" className="travel-wrap mx-auto w-[calc(100%-40px)] max-w-[1280px] min-[601px]:w-[calc(100%-72px)] min-[1101px]:w-[calc(100%-128px)] travel-trip relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl bg-[#244a32] px-6 py-[27px] text-white min-[601px]:flex-row min-[601px]:items-center min-[601px]:gap-[30px] min-[601px]:rounded-[20px] min-[801px]:px-[52px] [&_h2]:text-[27px] [&_h2]:leading-[1.25] [&_h2]:tracking-[-.02em] [&_p]:mt-[5px] [&_p]:text-xs [&_p]:text-[#e7ecdd] before:pointer-events-none before:absolute before:-top-[35px] before:-left-[45px] before:size-[170px] before:rounded-full before:border-[24px] before:border-double before:border-[#68816730]">
           <div>
             <h2>

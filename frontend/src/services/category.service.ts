@@ -1,9 +1,11 @@
+import type { Translatable } from '../types/translations';
 import api from './api';
 
-export interface Category {
+export interface Category extends Translatable {
   id: string;
   name: string;
   nameEn?: string;
+  descriptionEn?: string;
   slug: string;
   description?: string;
   sortOrder: number;
@@ -12,9 +14,10 @@ export interface Category {
   updatedAt: string;
 }
 
-export interface CreateCategoryInput {
+export interface CreateCategoryInput extends Translatable {
   name: string;
   nameEn?: string;
+  descriptionEn?: string;
   slug?: string;
   description?: string;
   sortOrder: number;
@@ -35,12 +38,12 @@ export const categoryService = {
   },
 
   create: async (data: CreateCategoryInput): Promise<Category> => {
-    const response = await api.post('/v1/categories/admin', {...data, nameEn: data.nameEn || data.name});
+    const response = await api.post('/v1/categories/admin', data);
     return response.data.data;
   },
 
   update: async (id: string, data: UpdateCategoryInput): Promise<Category> => {
-    const response = await api.patch(`/v1/categories/admin/${id}`, {...data, ...(data.nameEn !== undefined ? {nameEn:data.nameEn || data.name} : {})});
+    const response = await api.patch(`/v1/categories/admin/${id}`, data);
     return response.data.data;
   },
 

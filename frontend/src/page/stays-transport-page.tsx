@@ -219,7 +219,7 @@ function Directory({ id, icon, kicker, title, description, services, locale, tru
 
 export function StaysTransportPage({ locale }: { locale: Locale }) {
   const id = locale === 'id';
-  const response = useApi<Service[]>('/v1/services?limit=100&sort=isRecommended&order=desc');
+  const response = useApi<Service[]>('/v1/services?limit=100&sort=isRecommended&order=desc', locale);
   const services = response.data ?? [];
   const stays = services.filter(service => STAY_SLUGS.includes(service.category?.slug));
   const transports = services.filter(service => TRANSPORT_SLUGS.includes(service.category?.slug));

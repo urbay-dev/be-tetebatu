@@ -1,3 +1,4 @@
+import type { Translatable } from '../types/translations';
 import api from './api';
 
 export interface GuideImage {
@@ -12,7 +13,7 @@ export interface GuideImage {
   createdAt: string;
 }
 
-export interface Guide {
+export interface Guide extends Translatable {
   id: string;
   name: string;
   slug: string;
@@ -34,7 +35,7 @@ export interface Guide {
   images?: GuideImage[];
 }
 
-export interface CreateGuideInput {
+export interface CreateGuideInput extends Translatable {
   name: string;
   slug?: string;
   title?: string;

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { PageLoader, routeSkeleton } from '../components/page-loader';
 import { useApi, safeUrl, contactHref, priceText } from '../services/public';
-import type { Article } from '../services/public';
 import type { Service } from '../services/service.service';
 import type { Locale } from '../types/locale';
 import { isLocale } from '../types/locale';
@@ -52,19 +51,6 @@ export function ServiceCards({ items, en }: { items: Service[]; en: boolean }) {
   </div> : <p className="empty">{en ? 'No published services yet. Please check back soon.' : 'Belum ada layanan yang diterbitkan. Silakan kembali lagi nanti.'}</p>;
 }
 
-function ArticleCards({ items, en }: { items: Article[]; en: boolean }) {
-  return <div className="service-grid">
-    {items.map(a => <Link className="listing article-card" key={a.id} to={`/articles/${a.slug}`}>
-      {a.coverImage && <img loading="lazy" src={safeUrl(a.coverImage)} alt="" />}
-      <div className="listing-body">
-        <span className="eyebrow">{a.type}</span>
-        <h3>{en ? a.titleEn || a.title : a.title}</h3>
-        <p>{en ? a.excerptEn || a.excerpt : a.excerpt}</p>
-        <span className="text-link">{en ? 'Read story' : 'Baca artikel'}</span>
-      </div>
-    </Link>)}
-  </div>;
-}
 
 function serviceFallback(service: Service) {
   const text = `${service.name} ${service.slug} ${service.category?.slug || ''}`.toLowerCase();
@@ -88,8 +74,8 @@ function FacilityIcon({ name }: { name: string }) {
 
 export function ServiceDetail({ locale }: { locale: Locale }) {
   const { slug } = useParams(), en = locale !== 'id';
-  const r = useApi<Service>('/v1/services/' + encodeURIComponent(slug || ''));
-  const related = useApi<Service[]>('/v1/services/recommended');
+  const r = useApi<Service>('/v1/services/' + encodeURIComponent(slug || ''), locale);
+  const related = useApi<Service[]>('/v1/services/recommended', locale);
 
   if (!r.data) return <State locale={locale} {...r} en={en} />;
 
@@ -266,36 +252,6 @@ export function ServiceDetail({ locale }: { locale: Locale }) {
   </article>;
 }
 
-export function Articles({ locale }: { locale: Locale }) {
-  const en = locale !== 'id', [p, setP] = useSearchParams(), page = p.get('page') || '1', r = useApi<{ items: Article[]; totalPages: number }>('/v1/articles?view=page&page=' + page);
-  return <section className="wrap section">
-    <span className="eyebrow">Tetebatu journal</span>
-    <h1>{en ? 'Stories & travel guides' : 'Cerita & panduan wisata'}</h1>
-    {!r.data ? <State locale={locale} {...r} en={en} /> : <>
-      <ArticleCards items={r.data.items} en={en} />
-      {!r.data.items.length && <p className="empty">{en ? 'No articles published yet.' : 'Belum ada artikel yang diterbitkan.'}</p>}
-      {r.data.totalPages > 1 && <div className="pagination">
-        <button className="btn secondary" disabled={Number(page) <= 1} onClick={() => setP({ page: String(Number(page) - 1) })}>{en ? 'Previous' : 'Sebelumnya'}</button>
-        <span>{page} / {r.data.totalPages}</span>
-        <button className="btn secondary" disabled={Number(page) >= r.data.totalPages} onClick={() => setP({ page: String(Number(page) + 1) })}>{en ? 'Next' : 'Berikutnya'}</button>
-      </div>}
-    </>}
-  </section>;
-}
-
-export function ArticleDetail({ locale }: { locale: Locale }) {
-  const { slug } = useParams(), en = locale !== 'id', r = useApi<Article>('/v1/articles/' + encodeURIComponent(slug || ''));
-  return <article className="wrap section article-detail">
-    <Link className="text-link" to="/articles">{en ? 'All articles' : 'Semua artikel'}</Link>
-    {!r.data ? <State locale={locale} {...r} en={en} /> : <>
-      <p className="eyebrow">{r.data.type}</p>
-      <h1>{en ? r.data.titleEn || r.data.title : r.data.title}</h1>
-      <p className="lead">{en ? r.data.excerptEn || r.data.excerpt : r.data.excerpt}</p>
-      {r.data.coverImage && <img className="article-cover" src={safeUrl(r.data.coverImage)} alt="" />}
-      <div className="prose">{en ? r.data.contentEn || r.data.content : r.data.content}</div>
-    </>}
-  </article>;
-}
 
 export function About({ locale, platform = false }: { locale: Locale; platform?: boolean }) {
   const en = locale !== 'id';

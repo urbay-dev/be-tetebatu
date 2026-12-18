@@ -1,3 +1,4 @@
+import { localize } from '../types/translations';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useApi, priceText } from '../services/public';
@@ -39,15 +40,15 @@ export function ExplorePage({ locale }: { locale: Locale }) {
   const [params,setParams]=useSearchParams();
   const type=params.get('category')||'All';
   const setType=(value:string)=>{setPage(1);setParams(value==='All'?{}:{category:value})};
-  const categories=useApi<Category[]>('/v1/categories');
-  const areas=useApi<{id:string;name:string}[]>('/v1/areas');
+  const categories=useApi<Category[]>('/v1/categories', locale);
+  const areas=useApi<{id:string;name:string}[]>('/v1/areas', locale);
   const [page,setPage]=useState(1),[data,setData]=useState<PageData<Service>>(),[loading,setLoading]=useState(true),[error,setError]=useState(false),[attempt,setAttempt]=useState(0); 
   const [sort, setSort] = useState('recommended');
   const [savedOnly, setSavedOnly] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('tetebatu-favorites') ?? '[]'); } catch { return []; } });
   const [selectedId,setSelectedId]=useState('');
   const selectedCategory=categories.data?.find(c=>c.slug===type);
-  const stays:Stay[]=(data?.data||[]).map(s=>({id:s.id,name:s.name,type:s.category?.slug,area:s.area?.name||s.address||tr(locale,'Lokasi belum diisi','Location not provided',{de:'Ort nicht angegeben',fr:'Lieu non renseigné',nl:'Locatie niet opgegeven',es:'Ubicación no indicada'}),image:s.images?.[0]?.url||'',price:s.prices?.[0]?.minPrice!=null?Number(s.prices[0].minPrice):NaN,rating:0,reviews:0,amenities:[],badge:s.isRecommended?'choice':undefined,source:s,priceLabel:s.prices?.[0]?priceText(s.prices[0],!id):tr(locale,'Tanyakan harga','Ask for price',{de:'Preis auf Anfrage',fr:'Prix sur demande',nl:'Prijs op aanvraag',es:'Precio a consultar'})}));
+  const stays:Stay[]=localize(data?.data||[], locale).map(s=>({id:s.id,name:s.name,type:s.category?.slug,area:s.area?.name||s.address||tr(locale,'Lokasi belum diisi','Location not provided',{de:'Ort nicht angegeben',fr:'Lieu non renseigné',nl:'Locatie niet opgegeven',es:'Ubicación no indicada'}),image:s.images?.[0]?.url||'',price:s.prices?.[0]?.minPrice!=null?Number(s.prices[0].minPrice):NaN,rating:0,reviews:0,amenities:[],badge:s.isRecommended?'choice':undefined,source:s,priceLabel:s.prices?.[0]?priceText(s.prices[0],!id):tr(locale,'Tanyakan harga','Ask for price',{de:'Preis auf Anfrage',fr:'Prix sur demande',nl:'Prijs op aanvraag',es:'Precio a consultar'})}));
   const selected=stays.find(s=>s.id===selectedId)||stays[0];
   const setSelected=(stay:Stay)=>setSelectedId(stay.id);
   const [arrival, setArrival] = useState('');

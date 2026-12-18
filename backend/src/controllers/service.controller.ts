@@ -1,3 +1,4 @@
+import { translationSearch } from '../utils/translations.js';
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../middleware/error.js';
@@ -14,6 +15,9 @@ export const getServices = async (req: Request, res: Response, next: NextFunctio
     const where: any = { status: 'PUBLISHED', category: { isActive: true } };
     if (search) {
       where.OR = [
+        ...translationSearch(search, ["name","description","shortDescription"]),
+        { descriptionEn: { contains: search, mode: 'insensitive' } },
+        { shortDescriptionEn: { contains: search, mode: 'insensitive' } },
         { name: { contains: search, mode: 'insensitive' } },
         { description: { contains: search, mode: 'insensitive' } },
       ];
@@ -25,6 +29,7 @@ export const getServices = async (req: Request, res: Response, next: NextFunctio
     const services = await prisma.service.findMany({
       where,
       select: {
+        translations: true,
         id: true,
         name: true,
         slug: true,
@@ -36,8 +41,8 @@ export const getServices = async (req: Request, res: Response, next: NextFunctio
         passengerCapacity: true,
         isFeatured: true,
         isRecommended: true,
-        category: { select: { name: true, nameEn: true, slug: true } },
-        area: { select: { name: true } },
+        category: { select: { translations: true, name: true, nameEn: true, slug: true } },
+        area: { select: { translations: true, name: true } },
         images: { 
           where: { isPrimary: true },
           select: { url: true, alt: true },
@@ -45,9 +50,9 @@ export const getServices = async (req: Request, res: Response, next: NextFunctio
           take: 1 
         }, 
         contacts: { select: { type: true, label: true, value: true, isPrimary: true }, orderBy: [{ isPrimary: 'desc' }] },
-        facilities: { select: { name: true, nameEn: true, icon: true } },
-        features: { select: { name: true, nameEn: true } },
-        prices: { select: { id: true, label: true, labelEn: true, type: true, minPrice: true, maxPrice: true, currency: true, unit: true, unitEn: true } },
+        facilities: { select: { translations: true, name: true, nameEn: true, icon: true } },
+        features: { select: { translations: true, name: true, nameEn: true } },
+        prices: { select: { translations: true, id: true, label: true, labelEn: true, type: true, minPrice: true, maxPrice: true, currency: true, unit: true, unitEn: true } },
       },
       orderBy: [{ [sort]: order }, { id: 'asc' }],
       take: limit,
@@ -76,19 +81,20 @@ export const getFeaturedServices = async (req: Request, res: Response, next: Nex
       where: { status: 'PUBLISHED', isFeatured: true, category: { isActive: true } },
       orderBy: { sortOrder: 'asc' },
       select: {
+        translations: true,
         id: true,
         name: true,
         slug: true,
-        description: true,
-        category: { select: { name: true, slug: true } },
-        area: { select: { name: true } },
+        description: true, descriptionEn: true, shortDescription: true, shortDescriptionEn: true,
+        category: { select: { translations: true, name: true, nameEn: true, slug: true } },
+        area: { select: { translations: true, name: true } },
         images: { 
           where: { isPrimary: true },
           select: { url: true, alt: true },
           orderBy: [{ sortOrder: 'asc' }], 
           take: 1 
         }, 
-        prices: { select: { id: true, label: true, labelEn: true, type: true, minPrice: true, maxPrice: true, currency: true, unit: true, unitEn: true } },
+        prices: { select: { translations: true, id: true, label: true, labelEn: true, type: true, minPrice: true, maxPrice: true, currency: true, unit: true, unitEn: true } },
       },
     });
     res.json({ success: true, message: 'Featured services retrieved', data: services });
@@ -103,19 +109,20 @@ export const getRecommendedServices = async (req: Request, res: Response, next: 
       where: { status: 'PUBLISHED', isRecommended: true, category: { isActive: true } },
       orderBy: { sortOrder: 'asc' },
       select: {
+        translations: true,
         id: true,
         name: true,
         slug: true,
-        description: true,
-        category: { select: { name: true, slug: true } },
-        area: { select: { name: true } },
+        description: true, descriptionEn: true, shortDescription: true, shortDescriptionEn: true,
+        category: { select: { translations: true, name: true, nameEn: true, slug: true } },
+        area: { select: { translations: true, name: true } },
         images: { 
           where: { isPrimary: true },
           select: { url: true, alt: true },
           orderBy: [{ sortOrder: 'asc' }], 
           take: 1 
         }, 
-        prices: { select: { id: true, label: true, labelEn: true, type: true, minPrice: true, maxPrice: true, currency: true, unit: true, unitEn: true } },
+        prices: { select: { translations: true, id: true, label: true, labelEn: true, type: true, minPrice: true, maxPrice: true, currency: true, unit: true, unitEn: true } },
       },
     });
     res.json({ success: true, message: 'Recommended services retrieved', data: services });

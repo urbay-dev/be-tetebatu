@@ -1,19 +1,23 @@
-import { useEffect, useState } from 'react';
+import { localize } from '../types/translations';
+import type { Locale } from '../types/locale';
+import type { Translatable } from '../types/translations';
+import { useEffect, useMemo, useState } from 'react';
 import api from './api';
 import type { Service } from './service.service';
-export interface Category { id: string; name: string; nameEn: string; slug: string; description?: string; descriptionEn?: string; services?: Service[] }
-export interface Article { id: string; slug: string; title: string; titleEn: string; excerpt?: string; excerptEn?: string; content: string; contentEn: string; coverImage?: string; publishedAt?: string; type: string; status: string }
-export interface Section { id: string; key: string; title: string; titleEn: string; subtitle?: string; subtitleEn?: string; content: { image?: string; text?: string; textEn?: string }; isActive: boolean; sortOrder: number }
+export interface Category extends Translatable { id: string; name: string; nameEn: string; slug: string; description?: string; descriptionEn?: string; services?: Service[] }
+export interface Article extends Translatable { id: string; slug: string; title: string; titleEn: string; excerpt?: string; excerptEn?: string; content: string; contentEn: string; coverImage?: string; publishedAt?: string; type: string; status: string }
+export interface Section extends Translatable { id: string; key: string; title: string; titleEn: string; subtitle?: string; subtitleEn?: string; content: { image?: string; text?: string; textEn?: string }; isActive: boolean; sortOrder: number }
 export interface HomeData { sections: Section[]; hiddenSections?: string[]; categories: Category[]; featuredServices: Service[]; recommendedServices: Service[]; latestArticles: Article[]; attractions: Service[]; activities: Service[] }
 export interface PageData<T> { data: T[]; meta: { page: number; total: number; totalPages: number } }
-export function useApi<T>(path: string) {
+export function useApi<T>(path: string, locale: Locale = 'id') {
  const [state, setState] = useState<{data?: T; loading: boolean; error: boolean}>({loading:true,error:false});
  const [attempt, setAttempt] = useState(0);
  useEffect(() => { const controller = new AbortController(); setState({loading:true,error:false});
   api.get(path, {signal:controller.signal}).then(r => setState({data:r.data.data,loading:false,error:false})).catch(() => {if (!controller.signal.aborted) setState({loading:false,error:true});});
   return () => controller.abort();
  }, [path,attempt]);
- return {...state,retry:()=>setAttempt(n=>n+1)};
+ const data = useMemo(() => localize(state.data, locale), [state.data, locale]);
+ return {...state,data,retry:()=>setAttempt(n=>n+1)};
 }
 export function safeUrl(value?: string) { if (!value) return undefined; try { const url=new URL(value); return ['http:','https:'].includes(url.protocol)?url.href:undefined; } catch { return undefined; } }
 export function contactHref(type: string, value: string, name: string, en: boolean) {

@@ -11,7 +11,7 @@ export function BookingSummary({stay,locale,arrival,departure,guests}:{stay?:Sta
  return <aside id="booking" aria-label={ui.yourSelection(locale)} className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">{stay?<Selection key={stay.id} stay={stay} locale={locale} arrival={arrival} departure={departure} guests={guests}/>:<div className="rounded-2xl border border-[#ece8e1] bg-[#fffdfa] p-5"><h2 className="text-lg">{ui.yourSelection(locale)}</h2><p className="mt-3 text-xs">{ui.chooseService(locale)}</p></div>}<div className="mt-3 rounded-xl bg-[#e8efe3] p-4"><p className="flex gap-2 font-medium">{ui.needHelp(locale)}</p><p className="mt-1 text-[11px] text-[#5c6d57]">{ui.helpText(locale)}</p><a href="/#plan" className="mt-2 inline-flex min-h-8 items-center text-[11px] font-medium hover:underline">{ui.planVisit(locale)}</a></div></aside>
 }
 function Selection({stay,locale,arrival,departure,guests}:{stay:Stay;locale:Locale;arrival:string;departure:string;guests:string}){
- const id=locale==='id',r=useApi<Service>('/v1/services/'+stay.source?.slug);
+ const id=locale==='id',r=useApi<Service>('/v1/services/'+stay.source?.slug, locale);
  const invalid=!!(arrival&&departure&&departure<=arrival);
  const contacts=r.data?.contacts?.map(c=>({...c,href:contactHref(c.type,c.value,stay.name,!id)})).filter(c=>c.href)||[];
  function href(c:typeof contacts[number]){if(c.type!=='WHATSAPP'||!c.href)return c.href;const u=new URL(c.href);const details=arrival||departure?`\n${tr(locale,'Rencana kunjungan','Planned visit',{de:'Geplanter Besuch',fr:'Visite prévue',nl:'Gepland bezoek',es:'Visita planeada'})}: ${arrival||'—'} – ${departure||'—'}. ${ui.guests(locale)}: ${guests}.`:'';u.searchParams.set('text',(u.searchParams.get('text')||'')+details);return u.href}

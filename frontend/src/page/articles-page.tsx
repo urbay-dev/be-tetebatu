@@ -49,7 +49,7 @@ export function Articles({ locale }: { locale: Locale }) {
   const selected = Object.hasOwn(labels, type) ? type : 'all';
   const query = new URLSearchParams({ view: 'page', page: String(page), limit: '7' });
   if (selected !== 'all') query.set('type', selected);
-  const result = useApi<{ items: Article[]; totalPages: number }>('/v1/articles?' + query);
+  const result = useApi<{ items: Article[]; totalPages: number }>('/v1/articles?' + query, locale);
   const items = result.data?.items || [];
   return <section className="journal wrap">
     <header className="journal-heading"><span className="eyebrow">Tetebatu Journal</span>
@@ -67,7 +67,7 @@ export function Articles({ locale }: { locale: Locale }) {
 
 export function ArticleDetail({ locale }: { locale: Locale }) {
   const { slug = '' } = useParams();
-  const result = useApi<Article>('/v1/articles/' + encodeURIComponent(slug));
+  const result = useApi<Article>('/v1/articles/' + encodeURIComponent(slug), locale);
   const article = result.data;
   const content = article ? articleText(article,'content',locale) : '';
   const minutes = Math.max(1,Math.ceil(content.trim().split(/\s+/).length/200));

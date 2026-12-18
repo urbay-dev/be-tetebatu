@@ -1,3 +1,4 @@
+import { localize } from '../types/translations';
 import api from '../services/api';
 import { experienceText } from './experience-labels';
 import { priceText, type PageData } from '../services/public';
@@ -77,13 +78,14 @@ export async function loadExperienceServices(signal: AbortSignal) {
   return services;
 }
 
-export function publishedExperience(service: Service, locale: Locale): Experience {
+export function publishedExperience(source: Service, locale: Locale): Experience {
   const en = locale !== 'id';
+  const service = localize(source, locale);
   const price = service.prices?.[0];
   const type = catalogTypes[service.category?.slug];
   const types: ActivityType[] = [type];
-  if (/budaya|sasak|culture/i.test(service.name)) types.unshift('culture');
-  if (/tenun|weaving|kerajinan|craft/i.test([service.name, ...(service.features ?? []).map(f => f.name)].join(' '))) types.push('craft');
+  if (/budaya|sasak|culture/i.test(source.name)) types.unshift('culture');
+  if (/tenun|weaving|kerajinan|craft/i.test([source.name, ...(source.features ?? []).map(f => f.name)].join(' '))) types.push('craft');
   return {
     id: service.id, name: service.name, types: [...new Set(types)], area: service.area?.name || '',
     description: (en && (service.shortDescriptionEn || service.descriptionEn)) || service.shortDescription || service.description || '',

@@ -5,7 +5,7 @@ import type { Locale } from '../types/locale';
 import './page-loader.css';
 import { HomeServicesSkeleton, ExperienceSkeleton, StaysSkeleton, GuidesSkeleton, GuideDetailSkeleton, ServiceDetailSkeleton } from './content-skeletons';
 
-export type SkeletonLayout = 'home' | 'cards' | 'experiences' | 'stays' | 'guides' | 'guide-detail' | 'service-detail' | 'article' | 'rows' | 'dashboard';
+export type SkeletonLayout = 'home' | 'cards' | 'experiences' | 'stays' | 'guides' | 'guide-detail' | 'service-detail' | 'journal' | 'article' | 'rows' | 'dashboard';
 
 export function routeSkeleton(path: string): SkeletonLayout {
   if (path === '/') return 'home';
@@ -14,6 +14,7 @@ export function routeSkeleton(path: string): SkeletonLayout {
   if (path.startsWith('/services/')) return 'service-detail';
   if (path === '/explore' || path === '/experiences') return 'experiences';
   if (path === '/stays-transport') return 'stays';
+  if (path.replace(/\/$/, '') === '/articles') return 'journal';
   if (path.startsWith('/articles/')) return 'article';
   if (path === '/admin') return 'dashboard';
   if (path.startsWith('/admin/')) return 'rows';
@@ -29,6 +30,7 @@ function SkeletonCards({ count = 3 }: { count?: number }) {
 }
 
 function ContentSkeleton({ layout, full }: { layout: SkeletonLayout; full: boolean }) {
+  if (layout === 'journal') return <div className="journal-card journal-featured"><div className="journal-photo" /><div className="journal-card-copy"><SkeletonLines /><SkeletonLines /></div></div>;
   if (layout === 'home') return <HomeServicesSkeleton />;
   if (layout === 'experiences') return <ExperienceSkeleton />;
   if (layout === 'stays') return <StaysSkeleton />;
